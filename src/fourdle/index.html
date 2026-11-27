@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="fourdle — a four-letter word game, with a three-letter triodle mode and a translation after every round." />
+    <meta name="theme-color" content="#faf9f6" />
+    <title>fourdle</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-circle.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon-circle.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/fourdle/styles.css" />
+    <script type="module" src="/fourdle/fourdle.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <a class="home" href="/" aria-label="Back to arkinsauce">arkinsauce</a>
+        <div class="toggles">
+          <button id="mode-toggle" type="button" class="mode" aria-pressed="false">triodle</button>
+          <button id="play-toggle" type="button" class="mode" aria-pressed="false">unlimited</button>
+        </div>
+      </header>
+
+      <h1 id="title" class="title">fourdle</h1>
+
+      <div id="board" class="board" aria-label="Guesses"></div>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <section id="result" class="result" hidden>
+        <p class="answer">the word was <strong id="answer"></strong></p>
+        <button id="next" type="button" class="mode" hidden>new word</button>
+        <div class="translate">
+          <label for="lang">in</label>
+          <select id="lang" aria-label="Translation language"></select>
+          <span id="translation" class="translation" aria-live="polite">—</span>
+        </div>
+        <dl class="stats">
+          <div><dt>played</dt><dd id="stat-played">0</dd></div>
+          <div><dt>win %</dt><dd id="stat-winrate">0</dd></div>
+          <div><dt>streak</dt><dd id="stat-streak">0</dd></div>
+          <div><dt>max</dt><dd id="stat-max">0</dd></div>
+        </dl>
+      </section>
+
+      <div id="keyboard" class="keyboard" aria-label="Keyboard"></div>
+    </main>
+  </body>
+</html>

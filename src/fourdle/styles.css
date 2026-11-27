@@ -1,0 +1,278 @@
+:root {
+  color-scheme: light;
+  --paper: #faf9f6;
+  --ink: #393833;
+  --underline: #c6c4bc;
+  --absent: #a9a69d;
+  --present: #c2a15a;
+  --correct: #79866b;
+  font-family: "Fragment Mono", monospace;
+  font-size: 16px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: 16px 16px 24px;
+  gap: 16px;
+}
+
+.top {
+  display: flex;
+  width: 100%;
+  max-width: 340px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.toggles {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+a.home,
+.mode {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  padding-inline: 8px;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.mode {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+a.home:hover,
+.mode:hover {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.board {
+  display: grid;
+  gap: 6px;
+}
+
+.row {
+  display: grid;
+  gap: 6px;
+  grid-auto-flow: column;
+  justify-content: center;
+}
+
+.tile {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid var(--underline);
+  font-size: 1.5rem;
+  text-transform: lowercase;
+  user-select: none;
+}
+
+.tile[data-filled="true"] {
+  border-color: var(--ink);
+}
+
+.tile[data-state="absent"] {
+  border-color: var(--absent);
+  background: var(--absent);
+  color: var(--paper);
+}
+
+.tile[data-state="present"] {
+  border-color: var(--present);
+  background: var(--present);
+  color: var(--paper);
+}
+
+.tile[data-state="correct"] {
+  border-color: var(--correct);
+  background: var(--correct);
+  color: var(--paper);
+}
+
+.message {
+  min-height: 1.5rem;
+  margin: 0;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
+.result .answer {
+  margin: 0;
+}
+
+.translate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.translate label {
+  color: var(--absent);
+}
+
+select {
+  min-height: 36px;
+  padding: 2px 6px;
+  border: 1px solid var(--underline);
+  border-radius: 2px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.translation {
+  font-style: italic;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0 0;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stats dt {
+  font-size: 0.75rem;
+  color: var(--absent);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 420px;
+  margin-top: auto;
+}
+
+.keyboard .krow {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.key {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 26px;
+  max-width: 44px;
+  min-height: 48px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--underline);
+  border-radius: 3px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  text-transform: lowercase;
+  cursor: pointer;
+}
+
+.key.wide {
+  flex: 1 1 56px;
+  max-width: 64px;
+  font-size: 0.75rem;
+}
+
+.key:hover {
+  border-color: var(--ink);
+}
+
+.key[data-state="absent"] {
+  border-color: var(--absent);
+  background: var(--absent);
+  color: var(--paper);
+}
+
+.key[data-state="present"] {
+  border-color: var(--present);
+  background: var(--present);
+  color: var(--paper);
+}
+
+.key[data-state="correct"] {
+  border-color: var(--correct);
+  background: var(--correct);
+  color: var(--paper);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 360px) {
+  .tile {
+    width: 46px;
+    height: 46px;
+  }
+}
